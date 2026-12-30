@@ -1,0 +1,574 @@
+
+import React, { useState } from 'react';
+import {
+  View,
+  Text,
+  ScrollView,
+  TouchableOpacity,
+  TextInput,
+  StyleSheet,
+  SafeAreaView,
+  StatusBar
+} from 'react-native';
+
+const C = {
+  bg: '#090909',
+  card: '#171717',
+  gold: '#C9A45C',
+  white: '#FFFFFF',
+  muted: '#929292',
+  border: '#292929'
+};
+
+const tabs = [
+  'Home',
+  'Connect',
+  'Experience',
+  'Discover',
+  'Profile'
+];
+
+function Header() {
+  return (
+    <View style={styles.header}>
+      <Text style={styles.logo}>AUREV</Text>
+      <Text style={styles.tagline}>
+        PEOPLE. CULTURE. POSSIBILITY.
+      </Text>
+    </View>
+  );
+}
+
+function SectionTitle({ children }) {
+  return (
+    <Text style={styles.sectionTitle}>{children}</Text>
+  );
+}
+
+function ActionCard({ title, description, onPress }) {
+  return (
+    <TouchableOpacity
+      style={styles.card}
+      onPress={onPress}
+      activeOpacity={0.75}
+    >
+      <Text style={styles.cardTitle}>{title}</Text>
+      <Text style={styles.muted}>{description}</Text>
+      <Text style={styles.cardLink}>EXPLORE →</Text>
+    </TouchableOpacity>
+  );
+}
+
+function Home({ navigate, name }) {
+  return (
+    <ScrollView style={styles.page}>
+      <Text style={styles.eyebrow}>WELCOME TO AUREV</Text>
+      <Text style={styles.heading}>
+        A space for{'\n'}
+        <Text style={styles.gold}>what matters.</Text>
+      </Text>
+
+      <Text style={styles.body}>
+        Discover people, creativity, culture and
+        meaningful connections.
+      </Text>
+
+      <View style={styles.feature}>
+        <Text style={styles.eyebrow}>YOUR WORLD. YOUR SPACE.</Text>
+        <Text style={styles.featureTitle}>
+          Something meaningful starts here.
+        </Text>
+        <Text style={styles.muted}>
+          Connect with people. Discover new perspectives.
+          Experience something different.
+        </Text>
+        <TouchableOpacity
+          style={styles.goldButton}
+          onPress={() => navigate('Connect')}
+        >
+          <Text style={styles.buttonText}>
+            GET CONNECTED
+          </Text>
+        </TouchableOpacity>
+      </View>
+
+      <SectionTitle>EXPLORE AUREV</SectionTitle>
+
+      <ActionCard
+        title="Connect"
+        description="Meet people and build meaningful relationships."
+        onPress={() => navigate('Connect')}
+      />
+
+      <ActionCard
+        title="Experience"
+        description="Explore culture, ideas and shared experiences."
+        onPress={() => navigate('Experience')}
+      />
+
+      <ActionCard
+        title="Discover"
+        description="Find inspiration, creativity and new perspectives."
+        onPress={() => navigate('Discover')}
+      />
+
+      <ActionCard
+        title="Intelligence"
+        description="Explore knowledge, ideas and thoughtful conversations."
+        onPress={() => navigate('Intelligence')}
+      />
+    </ScrollView>
+  );
+}
+
+function Connect() {
+  const [search, setSearch] = useState('');
+
+  return (
+    <ScrollView style={styles.page}>
+      <Text style={styles.eyebrow}>COMMUNITY</Text>
+      <Text style={styles.heading}>Connect.</Text>
+      <Text style={styles.body}>
+        Meaningful connections begin with meaningful people.
+      </Text>
+
+      <TextInput
+        style={styles.input}
+        placeholder="Search people or interests..."
+        placeholderTextColor={C.muted}
+        value={search}
+        onChangeText={setSearch}
+      />
+
+      <SectionTitle>COMMUNITY HIGHLIGHTS</SectionTitle>
+
+      <View style={styles.card}>
+        <Text style={styles.cardTitle}>AUREV Community</Text>
+        <Text style={styles.muted}>
+          A place for people to share ideas, interests
+          and experiences.
+        </Text>
+      </View>
+
+      <View style={styles.card}>
+        <Text style={styles.cardTitle}>Creative Minds</Text>
+        <Text style={styles.muted}>
+          For artists, creators, thinkers and innovators.
+        </Text>
+      </View>
+
+      <View style={styles.card}>
+        <Text style={styles.cardTitle}>Global Connections</Text>
+        <Text style={styles.muted}>
+          Discover perspectives beyond your immediate world.
+        </Text>
+      </View>
+    </ScrollView>
+  );
+}
+
+function Experience() {
+  return (
+    <ScrollView style={styles.page}>
+      <Text style={styles.eyebrow}>LIVE. LEARN. EXPERIENCE.</Text>
+      <Text style={styles.heading}>Experience.</Text>
+      <Text style={styles.body}>
+        Life is bigger when we experience it together.
+      </Text>
+
+      <ActionCard
+        title="Culture"
+        description="Explore traditions, identities and cultural expression."
+        onPress={() => {}}
+      />
+
+      <ActionCard
+        title="Conversations"
+        description="Discover ideas and perspectives worth sharing."
+        onPress={() => {}}
+      />
+
+      <ActionCard
+        title="Events"
+        description="A space for future gatherings and shared moments."
+        onPress={() => {}}
+      />
+
+      <ActionCard
+        title="Creativity"
+        description="Celebrate art, music, design and imagination."
+        onPress={() => {}}
+      />
+    </ScrollView>
+  );
+}
+
+function Discover() {
+  return (
+    <ScrollView style={styles.page}>
+      <Text style={styles.eyebrow}>EXPAND YOUR HORIZONS</Text>
+      <Text style={styles.heading}>Discover.</Text>
+      <Text style={styles.body}>
+        There is always something new to discover.
+      </Text>
+
+      <ActionCard
+        title="Art & Creativity"
+        description="Discover creative expression from around the world."
+        onPress={() => {}}
+      />
+
+      <ActionCard
+        title="Music & Sound"
+        description="Explore different sounds, genres and musical cultures."
+        onPress={() => {}}
+      />
+
+      <ActionCard
+        title="People & Stories"
+        description="Discover stories that inspire and challenge perspectives."
+        onPress={() => {}}
+      />
+
+      <ActionCard
+        title="Ideas & Innovation"
+        description="Explore new possibilities and original thinking."
+        onPress={() => {}}
+      />
+    </ScrollView>
+  );
+}
+
+function Intelligence() {
+  const [question, setQuestion] = useState('');
+
+  return (
+    <ScrollView style={styles.page}>
+      <Text style={styles.eyebrow}>KNOWLEDGE. CURIOSITY. GROWTH.</Text>
+      <Text style={styles.heading}>Intelligence.</Text>
+
+      <Text style={styles.body}>
+        A space for curiosity, learning and thoughtful ideas.
+      </Text>
+
+      <View style={styles.card}>
+        <Text style={styles.cardTitle}>Ask. Explore. Understand.</Text>
+        <Text style={styles.muted}>
+          Share a question or an idea worth exploring.
+        </Text>
+
+        <TextInput
+          style={[styles.input, { height: 110 }]}
+          placeholder="What's on your mind?"
+          placeholderTextColor={C.muted}
+          multiline
+          value={question}
+          onChangeText={setQuestion}
+        />
+
+        <TouchableOpacity
+          style={styles.goldButton}
+          onPress={() => setQuestion('')}
+        >
+          <Text style={styles.buttonText}>CLEAR QUESTION</Text>
+        </TouchableOpacity>
+      </View>
+
+      <SectionTitle>AREAS OF INTEREST</SectionTitle>
+
+      {['Technology', 'Science', 'Philosophy', 'Education',
+        'Business', 'Society'].map(item => (
+        <View key={item} style={styles.listItem}>
+          <Text style={styles.cardTitle}>{item}</Text>
+          <Text style={styles.gold}>EXPLORE →</Text>
+        </View>
+      ))}
+    </ScrollView>
+  );
+}
+
+function Profile() {
+  const [name, setName] = useState('');
+  const [bio, setBio] = useState('');
+
+  return (
+    <ScrollView style={styles.page}>
+      <Text style={styles.eyebrow}>YOUR AUREV IDENTITY</Text>
+      <Text style={styles.heading}>Your Profile.</Text>
+
+      <View style={styles.avatar}>
+        <Text style={styles.avatarText}>A</Text>
+      </View>
+
+      <Text style={styles.cardTitle}>Create your identity</Text>
+      <Text style={styles.muted}>
+        Tell the community a little about yourself.
+      </Text>
+
+      <Text style={styles.fieldLabel}>YOUR NAME</Text>
+      <TextInput
+        style={styles.input}
+        placeholder="Enter your name"
+        placeholderTextColor={C.muted}
+        value={name}
+        onChangeText={setName}
+      />
+
+      <Text style={styles.fieldLabel}>ABOUT YOU</Text>
+      <TextInput
+        style={[styles.input, { height: 110 }]}
+        placeholder="Tell us about yourself..."
+        placeholderTextColor={C.muted}
+        multiline
+        value={bio}
+        onChangeText={setBio}
+      />
+
+      <View style={styles.card}>
+        <Text style={styles.cardTitle}>
+          {name || 'Your name'}
+        </Text>
+        <Text style={styles.muted}>
+          {bio || 'Your personal introduction will appear here.'}
+        </Text>
+      </View>
+    </ScrollView>
+  );
+}
+
+export default function App() {
+  const [screen, setScreen] = useState('Home');
+
+  const renderScreen = () => {
+    switch (screen) {
+      case 'Home':
+        return <Home navigate={setScreen} />;
+      case 'Connect':
+        return <Connect />;
+      case 'Experience':
+        return <Experience />;
+      case 'Discover':
+        return <Discover />;
+      case 'Intelligence':
+        return <Intelligence />;
+      case 'Profile':
+        return <Profile />;
+      default:
+        return <Home navigate={setScreen} />;
+    }
+  };
+
+  return (
+    <SafeAreaView style={styles.container}>
+      <StatusBar
+        barStyle="light-content"
+        backgroundColor={C.bg}
+      />
+
+      <Header />
+
+      <View style={styles.content}>
+        {renderScreen()}
+      </View>
+
+      <View style={styles.nav}>
+        {tabs.map(item => (
+          <TouchableOpacity
+            key={item}
+            style={styles.navItem}
+            onPress={() => setScreen(item)}
+          >
+            <Text style={[
+              styles.navText,
+              screen === item && styles.activeNav
+            ]}>
+              {item}
+            </Text>
+            {screen === item && (
+              <View style={styles.navIndicator} />
+            )}
+          </TouchableOpacity>
+        ))}
+      </View>
+    </SafeAreaView>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: C.bg
+  },
+  header: {
+    paddingVertical: 18,
+    alignItems: 'center',
+    borderBottomWidth: 1,
+    borderBottomColor: C.border
+  },
+  logo: {
+    color: C.gold,
+    fontSize: 27,
+    fontWeight: 'bold',
+    letterSpacing: 8
+  },
+  tagline: {
+    color: C.muted,
+    fontSize: 8,
+    letterSpacing: 3,
+    marginTop: 5
+  },
+  content: {
+    flex: 1
+  },
+  page: {
+    flex: 1,
+    padding: 22
+  },
+  eyebrow: {
+    color: C.gold,
+    fontSize: 10,
+    letterSpacing: 2,
+    marginTop: 15,
+    marginBottom: 12
+  },
+  heading: {
+    color: C.white,
+    fontSize: 39,
+    fontWeight: 'bold',
+    marginBottom: 12
+  },
+  gold: {
+    color: C.gold
+  },
+  body: {
+    color: C.muted,
+    fontSize: 15,
+    lineHeight: 24,
+    marginBottom: 25
+  },
+  feature: {
+    backgroundColor: C.card,
+    padding: 22,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: C.border,
+    marginBottom: 30
+  },
+  featureTitle: {
+    color: C.white,
+    fontSize: 23,
+    fontWeight: 'bold',
+    marginBottom: 12
+  },
+  goldButton: {
+    backgroundColor: C.gold,
+    padding: 15,
+    borderRadius: 7,
+    alignItems: 'center',
+    marginTop: 18
+  },
+  buttonText: {
+    color: C.bg,
+    fontWeight: 'bold',
+    letterSpacing: 1
+  },
+  sectionTitle: {
+    color: C.gold,
+    fontSize: 12,
+    letterSpacing: 2,
+    marginBottom: 15,
+    marginTop: 10
+  },
+  card: {
+    backgroundColor: C.card,
+    borderWidth: 1,
+    borderColor: C.border,
+    padding: 19,
+    borderRadius: 10,
+    marginBottom: 14
+  },
+  cardTitle: {
+    color: C.white,
+    fontSize: 17,
+    fontWeight: '600',
+    marginBottom: 9
+  },
+  muted: {
+    color: C.muted,
+    fontSize: 13,
+    lineHeight: 21
+  },
+  cardLink: {
+    color: C.gold,
+    fontSize: 10,
+    letterSpacing: 2,
+    marginTop: 15
+  },
+  input: {
+    backgroundColor: C.card,
+    borderWidth: 1,
+    borderColor: C.border,
+    borderRadius: 8,
+    padding: 15,
+    color: C.white,
+    marginBottom: 20,
+    fontSize: 14
+  },
+  fieldLabel: {
+    color: C.gold,
+    fontSize: 10,
+    letterSpacing: 2,
+    marginBottom: 10
+  },
+  listItem: {
+    backgroundColor: C.card,
+    borderBottomWidth: 1,
+    borderBottomColor: C.border,
+    padding: 18,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center'
+  },
+  avatar: {
+    width: 85,
+    height: 85,
+    borderRadius: 45,
+    borderWidth: 1,
+    borderColor: C.gold,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginVertical: 25
+  },
+  avatarText: {
+    color: C.gold,
+    fontSize: 35,
+    fontWeight: 'bold'
+  },
+  nav: {
+    flexDirection: 'row',
+    justifyContent: 'space-around',
+    backgroundColor: C.card,
+    borderTopWidth: 1,
+    borderTopColor: C.border,
+    paddingVertical: 13
+  },
+  navItem: {
+    alignItems: 'center',
+    flex: 1
+  },
+  navText: {
+    color: C.muted,
+    fontSize: 10
+  },
+  activeNav: {
+    color: C.gold,
+    fontWeight: 'bold'
+  },
+  navIndicator: {
+    backgroundColor: C.gold,
+    width: 16,
+    height: 2,
+    marginTop: 6,
+    borderRadius: 2
+  }
+});
